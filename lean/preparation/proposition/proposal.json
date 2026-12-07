@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every prescribed integer bound M and every finite complete set F of integers",
+      "id": "prescribed-bound-and-set",
+      "lean_fragment": "∀ (M : ℤ) (F : Finset ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite set of integers is complete when its element sum divides its element product in ℤ.",
+      "id": "completeness-premise",
+      "lean_fragment": "(F.sum id ∣ F.prod id) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist an integer s strictly less than M",
+      "id": "strict-shift",
+      "lean_fragment": "∃ s : ℤ, s < M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F + {s} is the set of all x + s for x in F.",
+      "id": "pointwise-translate",
+      "lean_fragment": "(F + {s})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that F + {s} is complete?",
+      "id": "complete-translate",
+      "lean_fragment": "s < M ∧ (F + {s}).sum id ∣ (F + {s}).prod id",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c7ac3120ab689d33e0b7b20185dde98224eebbef",
+  "reading": {
+    "en": {
+      "contribution": "The target makes one reading of Agama’s free M explicit. It asks whether every finite complete integer set has a complete integer translate below every prescribed integer cutoff.",
+      "credit": "Theophilus Agama posed the question in Complete Sets, arXiv:1802.05124v2, §5 Question 2, with completeness defined in §3 Definition 3.1. The journal repeats the question as §5 Question 1 on p. 824. TrureTuring’s AgamaCompleteTranslates at 5946c2135a8058501e3e5253290a7f766ae1443c supplies the counterexample for the stated reading and the positive-bound zero-shift result.",
+      "motivation": "A strict cutoff can exclude all complete shifts of a finite set. Since zero preserves every set, the sign and quantification of the cutoff matter to the answer.",
+      "statement": "For every prescribed integer bound M and every finite complete set F of integers, does there exist an integer s strictly less than M such that F + {s} is complete?",
+      "title": "Agama’s Question 2 in Complete Sets on complete translates below every prescribed integer bound"
+    },
+    "zh": {
+      "contribution": "题面明确采用一种对原文自由参数 M 的解释，询问每个有限完全整数集在每个预先给定的整数上界下是否都有完全整数平移。",
+      "credit": "Theophilus Agama 在《完全集合》arXiv:1802.05124v2 第 5 节问题 2 提出问题，第 3 节定义 3.1 给出完全性的定义。期刊版第 824 页将同一问列为第 5 节问题 1。TrureTuring 固定提交 5946c2135a8058501e3e5253290a7f766ae1443c 上的 AgamaCompleteTranslates 给出了这一读法的反例，并验证了正上界可取零平移。",
+      "motivation": "严格上界可能排除某个有限整数集的全部完全平移。零平移保持原集合，因此上界的符号和量词会影响答案。",
+      "statement": "对每个预先给定的整数上界 M 和每个有限完全整数集 F，是否存在严格小于 M 的整数 s，使 F + {s} 仍是完全整数集？",
+      "title": "Agama《完全集合》问题 2：对每个预先给定的整数上界，完全整数集都存在完全平移吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-222050-A1EE-AgamaCompleteTranslatesPrescribedIntegerBounds",
+  "review_scope": {
+    "boundary_cases": "At s = M the strict inequality fails. At s = 0 the bound holds exactly for M > 0 and F + {0} = F. For F = ∅ the premise is false because the sum is 0 and the product is 1. For any sum-zero set, including a translate, completeness is equivalent to its product being 0. Translation by one integer is injective and preserves the number of distinct elements.",
+    "correspondence": {
+      "conclusion": "One integer s, allowed to depend on M and F, simultaneously satisfies s < M and makes the translated set complete by the same definition.",
+      "correspondence": "Target.lean lines 8–10 match the frozen English and Chinese statements. The outer binders express the prescribed-bound reading, the implication matches “If the set ℱ is complete”, and the existential conjunction expresses the strict bound and completeness of the same translate. The definition packages the affirmative proposition as wishpool_target_prop, so a disproof addresses its negation.",
+      "definitions": "Definition 3.1, p. 2, defines completeness by the existence of an integer b with ∏ᵢ aᵢ = b∑ᵢ aᵢ. Integer divisibility is equivalent by commutativity. Finset.sum id and Finset.prod id count each member once. The pointwise addition at Target.lean line 10 applies the introduction’s sumset notation to a singleton, giving exactly {x + s | x ∈ F}.",
+      "hypotheses": "F is a finite set of integers and its sum divides its product. The manuscript’s prescribed M has arbitrary sign. The statement uses implication to assume completeness only for the given input set.",
+      "reviewer": "site-review-W8qZSLuQuE7dudsER1-MUjcGE13hPezymLR2AsAdbmA",
+      "scope": "This registration addresses the universal prescribed-integer-bound reading of §5 Question 2. A freely chosen bound already admits M = 1 and s = 0 for each complete F. The journal’s §5 Question 1 repeats the same free M. The arXiv power-set question, containment conjecture and counting conjecture concern different propositions. Agama is credited for the question and TrureTuring for the counterexample to the registered reading.",
+      "source_statement": "Agama, Complete Sets, arXiv:1802.05124v2, §5 Question 2, p. 6: “If the set ℱ is complete, does there exist some integer s < M such that ℱ + {s} is complete?” The fixed README discloses that M is unquantified in print and specifies the reading with all prescribed integer bounds."
+    },
+    "dependencies": "The frozen target imports Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Algebra.Group.Pointwise.Finset.Basic and Mathlib.Data.Int.Basic. It uses standard integer divisibility and Finset operations, with the Pointwise scope selecting Finset addition. TrureTuring supplies separate solution evidence.",
+    "domains": "M and s are signed integers. F is Finset ℤ, and the sum, product and multiplier expressing divisibility all live in ℤ. No interval, sign or cardinality restriction is imposed on the elements of F.",
+    "nonvacuity": "F = {3, 6} satisfies the premise because 9 divides 18. The same F admits s = 0 for M = 1 and has no permitted complete shift at M = −9. Its distinct translated elements have sum d = 2s + 9 and product p = (s + 3)(s + 6), with 4p = d² − 9. Completeness forces d ∣ 9, which fails for s < −9.",
+    "preparer": "site-publication-c7ac3120ab689d33e0b7b20185dde98224eebbef",
+    "reviewer": "site-review-W8qZSLuQuE7dudsER1-MUjcGE13hPezymLR2AsAdbmA",
+    "source_sha256": "3d0976311f1b725caf99eec2d4a1aae2c92080a3fdc6234ccf03ed36ec1a1a6c",
+    "target_digest": "85174dbcc501e073bd275be05c6bc5b1f65166a4565de44fcfc801ec5fb0fd0b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Theophilus Agama"
+    ],
+    "locator": "Complete Sets, arXiv:1802.05124v2, §5 Question 2 (p. 6) and §3 Definition 3.1 (p. 2). The target makes the prescribed-integer-bound reading explicit.",
+    "path": "README.md",
+    "prior_credit": "Theophilus Agama posed the question in 2018. TrureTuring’s AgamaCompleteTranslates module at 5946c2135a8058501e3e5253290a7f766ae1443c refutes the prescribed-integer-bound statement at M = −9 with F = {3, 6}, and formalizes the zero shift for a positive bound.",
+    "revision": "c7ac3120ab689d33e0b7b20185dde98224eebbef",
+    "sha256": "3d0976311f1b725caf99eec2d4a1aae2c92080a3fdc6234ccf03ed36ec1a1a6c"
+  },
+  "source_digest": "3d0976311f1b725caf99eec2d4a1aae2c92080a3fdc6234ccf03ed36ec1a1a6c",
+  "sources": {
+    "README.md": {
+      "sha256": "3d0976311f1b725caf99eec2d4a1aae2c92080a3fdc6234ccf03ed36ec1a1a6c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Algebra.Group.Pointwise.Finset.Basic\nimport Mathlib.Data.Int.Basic\n\nopen scoped Pointwise\n\ndef wishpool_target_prop : Prop :=\n  ∀ (M : ℤ) (F : Finset ℤ),\n    (F.sum id ∣ F.prod id) →\n      ∃ s : ℤ, s < M ∧ (F + {s}).sum id ∣ (F + {s}).prod id\n",
+    "state": "preparing",
+    "target_digest": "85174dbcc501e073bd275be05c6bc5b1f65166a4565de44fcfc801ec5fb0fd0b"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Negative, zero and positive bounds all belong to the domain. The empty set occurs in the binder and has false completeness premise.",
+      "clause": "prescribed-bound-and-set",
+      "conclusion": "The assertion of existence on line 10 is required for each admitted pair (M, F).",
+      "definitions": "Finset ℤ models a finite set of distinct integers as in Definition 3.1. The first binder takes M in ℤ.",
+      "dependencies": "The types are Lean integers and a Mathlib finite set of integers.",
+      "hypotheses": "The input F is assumed complete in the implication on line 9. There is no additional constraint on M.",
+      "nonvacuity": "The domain permits M = −9 with F = {3, 6}, whose completeness follows from 18 = 9 × 2.",
+      "quantifiers": "The fixed README explicitly binds M and F universally, before the shift is chosen. Agama’s printed M is a free parameter. The Lean binders implement the disclosed reading.",
+      "scope_and_credit": "The manuscript identifies the universal integer binder as the choice of this registration. Agama supplies the question with free M.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With sum zero, the equation holds exactly when the product is zero. Empty sum and product are 0 and 1. The singleton {0} is complete.",
+      "clause": "completeness-premise",
+      "conclusion": "Only inputs satisfying the premise require an existential witness.",
+      "definitions": "F.sum id ∣ F.prod id expresses product = sum × b for some integer b. Integer multiplication commutes, giving exactly the order product = b × sum in Definition 3.1.",
+      "dependencies": "Finset big operators with the identity function and integer divisibility implement the equation.",
+      "hypotheses": "The premise is exactly completeness of F as in the opening condition of Question 2.",
+      "nonvacuity": "For {3, 6} the sum is 9 and product is 18, witnessed by multiplier 2.",
+      "quantifiers": "For each F, the definition’s existential multiplier b is expressed by integer divisibility.",
+      "scope_and_credit": "This is Agama’s §3 Definition 3.1 over ℤ, the specialization of §2 Definition 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality s = M is excluded. Zero is a permitted shift whenever M > 0.",
+      "clause": "strict-shift",
+      "conclusion": "The same s satisfies the strict bound and the completeness conjunct.",
+      "definitions": "The order in s < M is the strict integer order.",
+      "dependencies": "Uses the integer type, its strict comparison and an existential over that type.",
+      "hypotheses": "The previously fixed M bounds the witness, and F satisfies the completeness premise.",
+      "nonvacuity": "For M = 1 and any complete F the witness s = 0 satisfies both conjuncts.",
+      "quantifiers": "“There exist some integer s < M” puts an integer existential inside the binders for M and F.",
+      "scope_and_credit": "The strict comparison and the integer type of the shift are explicit in Agama’s Question 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With s = 0 the set is F. A translation of the empty set is empty. Distinct elements remain distinct for every signed shift.",
+      "clause": "pointwise-translate",
+      "conclusion": "The set used by both big operators has exactly the translated elements of F.",
+      "definitions": "Pointwise Finset addition realizes Agama’s sumset with singleton right operand. The integer map x ↦ x + s is injective.",
+      "dependencies": "Mathlib’s Pointwise scope and Finset singleton instantiate the sumset operation.",
+      "hypotheses": "F is finite and s is the single integer chosen by the existential.",
+      "nonvacuity": "For F = {3, 6} the translate is exactly the two-element set {3 + s, 6 + s}.",
+      "quantifiers": "Membership in F + {s} means that there is an x in F whose sum with s is the given member.",
+      "scope_and_credit": "The operation is the singleton instance of the set addition from the introduction, as used in Question 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A translated sum of zero is handled as divisibility by zero. For F = {3, 6}, s = −9 is complete but does not satisfy the strict bound at M = −9.",
+      "clause": "complete-translate",
+      "conclusion": "The affirmative statement says that a complete translate exists below the prescribed cutoff.",
+      "definitions": "The sum and product of F + {s} satisfy the same divisibility formula as the premise on F.",
+      "dependencies": "The target uses only the frozen Mathlib imports. The fixed TrureTuring declaration three_six_counterexample_at_neg_nine supplies a checked counterexample independently of the target definition.",
+      "hypotheses": "The antecedent is completeness of F, and the selected shift must satisfy the simultaneous bound.",
+      "nonvacuity": "For F = {3, 6}, completeness of a shift forces 2s + 9 to divide 9. At s < −9 its absolute value exceeds 9, so the existential fails for that bound despite a true premise.",
+      "quantifiers": "The shift existential covers both conjuncts. Integer divisibility in the second conjunct expresses existence of the multiplier for this translated set.",
+      "scope_and_credit": "This represents the precise conclusion of Agama’s question under the specified bound reading. TrureTuring receives credit for the counterexample and the positive-bound argument.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "578ace73a1bcd89137a0ea7b17811c44e601d2fa8bf30de7209837f8d83104b0",
+  "repository": "lean4human/L4H-20261207-222050-A1EE-AgamaCompleteTranslatesPrescribedIntegerBounds",
+  "reviewer_operation": "site-review-W8qZSLuQuE7dudsER1-MUjcGE13hPezymLR2AsAdbmA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the fixed arXiv v2 PDF and HTML and checked the journal parallel. Definition 3.1 says “Let 𝒜 := {a₁, a₂, …, aₙ} be a finite set of integers. Then 𝒜 is said to be complete in ℤ if there exists some b ∈ ℤ such that ∏ᵢ₌₁ⁿ aᵢ = b ∑ᵢ₌₁ⁿ aᵢ.” Question 2 asks “If the set ℱ is complete, does there exist some integer s < M such that ℱ + {s} is complete?” The introduction defines pairwise set addition, which determines singleton translation. The frozen README expressly resolves the unquantified M by asking about every prescribed integer bound. Under that stated reading, the Lean definition covers the entire conditional question with its strict inequality and both occurrences of completeness. The clause excerpts anchor to the frozen README. The original paper presents this as a question, and the counterexample is separately credited to TrureTuring.",
+  "source_digest": "3d0976311f1b725caf99eec2d4a1aae2c92080a3fdc6234ccf03ed36ec1a1a6c",
+  "target_id": "proposition"
+}

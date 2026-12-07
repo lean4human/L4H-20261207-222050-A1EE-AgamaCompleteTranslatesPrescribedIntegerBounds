@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-222050-A1EE-AgamaCompleteTranslatesPrescribedIntegerBounds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every prescribed integer bound M and every finite complete set F of integers, does there exist an integer s strictly less than M such that F + {s} is complete?",
+          "title": "Agama’s Question 2 in Complete Sets on complete translates below every prescribed integer bound",
+          "value": "The question tests how a strict bound on translation interacts with the sum-divides-product condition for finite integer sets. A prescribed bound can rule out every complete translate of a set."
+        },
+        "zh": {
+          "statement": "对每个预先给定的整数上界 M 和每个有限完全整数集 F，是否存在严格小于 M 的整数 s，使 F + {s} 仍是完全整数集？",
+          "title": "Agama《完全集合》问题 2：对每个预先给定的整数上界，完全整数集都存在完全平移吗？",
+          "value": "此题考察平移量的严格上界如何影响有限整数集的和整除积条件。预先给定的上界可能排除某个集合的所有完全平移。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Theophilus Agama"
+        ],
+        "locator": "Complete Sets, arXiv:1802.05124v2, §5 Question 2 (p. 6) and §3 Definition 3.1 (p. 2). The target makes the prescribed-integer-bound reading explicit.",
+        "path": "README.md",
+        "prior_credit": "Theophilus Agama posed the question in 2018. TrureTuring’s AgamaCompleteTranslates module at 5946c2135a8058501e3e5253290a7f766ae1443c refutes the prescribed-integer-bound statement at M = −9 with F = {3, 6}, and formalizes the zero shift for a positive bound.",
+        "revision": "c7ac3120ab689d33e0b7b20185dde98224eebbef",
+        "sha256": "3d0976311f1b725caf99eec2d4a1aae2c92080a3fdc6234ccf03ed36ec1a1a6c"
+      },
+      "state": "preparing",
+      "target_digest": "85174dbcc501e073bd275be05c6bc5b1f65166a4565de44fcfc801ec5fb0fd0b"
+    }
+  }
 }

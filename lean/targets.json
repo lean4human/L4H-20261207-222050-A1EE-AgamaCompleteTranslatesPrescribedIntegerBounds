@@ -24,6 +24,30 @@
           "value": "此题考察平移量的严格上界如何影响有限整数集的和整除积条件。预先给定的上界可能排除某个集合的所有完全平移。"
         }
       },
+      "review": {
+        "boundary_cases": "At s = M the strict inequality fails. At s = 0 the bound holds exactly for M > 0 and F + {0} = F. For F = ∅ the premise is false because the sum is 0 and the product is 1. For any sum-zero set, including a translate, completeness is equivalent to its product being 0. Translation by one integer is injective and preserves the number of distinct elements.",
+        "correspondence": {
+          "conclusion": "One integer s, allowed to depend on M and F, simultaneously satisfies s < M and makes the translated set complete by the same definition.",
+          "correspondence": "Target.lean lines 8–10 match the frozen English and Chinese statements. The outer binders express the prescribed-bound reading, the implication matches “If the set ℱ is complete”, and the existential conjunction expresses the strict bound and completeness of the same translate. The definition packages the affirmative proposition as wishpool_target_prop, so a disproof addresses its negation.",
+          "definitions": "Definition 3.1, p. 2, defines completeness by the existence of an integer b with ∏ᵢ aᵢ = b∑ᵢ aᵢ. Integer divisibility is equivalent by commutativity. Finset.sum id and Finset.prod id count each member once. The pointwise addition at Target.lean line 10 applies the introduction’s sumset notation to a singleton, giving exactly {x + s | x ∈ F}.",
+          "hypotheses": "F is a finite set of integers and its sum divides its product. The manuscript’s prescribed M has arbitrary sign. The statement uses implication to assume completeness only for the given input set.",
+          "reviewer": "site-review-W8qZSLuQuE7dudsER1-MUjcGE13hPezymLR2AsAdbmA",
+          "scope": "This registration addresses the universal prescribed-integer-bound reading of §5 Question 2. A freely chosen bound already admits M = 1 and s = 0 for each complete F. The journal’s §5 Question 1 repeats the same free M. The arXiv power-set question, containment conjecture and counting conjecture concern different propositions. Agama is credited for the question and TrureTuring for the counterexample to the registered reading.",
+          "source_statement": "Agama, Complete Sets, arXiv:1802.05124v2, §5 Question 2, p. 6: “If the set ℱ is complete, does there exist some integer s < M such that ℱ + {s} is complete?” The fixed README discloses that M is unquantified in print and specifies the reading with all prescribed integer bounds."
+        },
+        "dependencies": "The frozen target imports Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Algebra.Group.Pointwise.Finset.Basic and Mathlib.Data.Int.Basic. It uses standard integer divisibility and Finset operations, with the Pointwise scope selecting Finset addition. TrureTuring supplies separate solution evidence.",
+        "domains": "M and s are signed integers. F is Finset ℤ, and the sum, product and multiplier expressing divisibility all live in ℤ. No interval, sign or cardinality restriction is imposed on the elements of F.",
+        "evidence": {
+          "audit_sha256": "eed33a3bee6f1433d6312df8b30346394d126054ed11cd4b47cf72439295f1e1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "578ace73a1bcd89137a0ea7b17811c44e601d2fa8bf30de7209837f8d83104b0"
+        },
+        "nonvacuity": "F = {3, 6} satisfies the premise because 9 divides 18. The same F admits s = 0 for M = 1 and has no permitted complete shift at M = −9. Its distinct translated elements have sum d = 2s + 9 and product p = (s + 3)(s + 6), with 4p = d² − 9. Completeness forces d ∣ 9, which fails for s < −9.",
+        "preparer": "site-publication-c7ac3120ab689d33e0b7b20185dde98224eebbef",
+        "reviewer": "site-review-W8qZSLuQuE7dudsER1-MUjcGE13hPezymLR2AsAdbmA",
+        "source_sha256": "3d0976311f1b725caf99eec2d4a1aae2c92080a3fdc6234ccf03ed36ec1a1a6c",
+        "target_digest": "85174dbcc501e073bd275be05c6bc5b1f65166a4565de44fcfc801ec5fb0fd0b"
+      },
       "source": {
         "authors": [
           "Theophilus Agama"
@@ -34,7 +58,7 @@
         "revision": "c7ac3120ab689d33e0b7b20185dde98224eebbef",
         "sha256": "3d0976311f1b725caf99eec2d4a1aae2c92080a3fdc6234ccf03ed36ec1a1a6c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "85174dbcc501e073bd275be05c6bc5b1f65166a4565de44fcfc801ec5fb0fd0b"
     }
   }
